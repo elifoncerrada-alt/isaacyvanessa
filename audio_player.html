@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reproductor de Audio</title>
+</head>
+<body style="text-align: center; margin-top: 30px;">
+  <audio id="myAudio" preload="none">
+    <source src="https://docs.google.com/uc?export=download&id=1xnVKx6sHa0n4MmIpAs3gF7IlXMNXElCP" type="audio/mp3">
+    Tu navegador no soporta audio HTML5.
+  </audio>
+
+  <button id="audioBtn" onclick="toggleAudio()" style="
+    background-color: #1c4220;
+    color: white;
+    border: none;
+    padding: 20px;
+    font-size: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    width: 80px;
+    height: 80px;
+  ">
+    ▶️
+  </button>
+
+  <script>
+    var audio = document.getElementById("myAudio");
+    var btn = document.getElementById("audioBtn");
+    var isPlaying = false;
+
+    function toggleAudio() {
+      if (isPlaying) {
+        audio.pause();
+      } else {
+        audio.play();
+      }
+    }
+
+    audio.onplaying = function() {
+      isPlaying = true;
+      btn.innerHTML = "⏸️";
+    };
+
+    audio.onpause = function() {
+      isPlaying = false;
+      btn.innerHTML = "▶️";
+    };
+  </script>
+</body>
+</html>
